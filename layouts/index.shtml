@@ -56,6 +56,16 @@
       </header>
 
       <main class="main-content" id="main">
+        <section class="hero" aria-labelledby="hero-title">
+          <h2 class="hero-title" id="hero-title">Matheus Catarino</h2>
+          <p class="hero-tagline">Systems programmer. I write about Zig, C/C++, Rust, and embedded systems.</p>
+          <p class="hero-summary">I write about systems programming, performance, and compilers.</p>
+          <ul class="hero-actions">
+            <li><a class="hero-link" href="/about/">About</a></li>
+            <li><a class="hero-link" href="https://github.com/kassane" rel="noopener noreferrer" target="_blank">GitHub</a></li>
+            <li><a class="hero-link" href="/feed.xml">RSS</a></li>
+          </ul>
+        </section>
         <div :html="$page.content()"></div>
       </main>
 

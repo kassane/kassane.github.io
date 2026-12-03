@@ -359,6 +359,61 @@ code {
     border-bottom: none;
 }
 
+/* --- Homepage hero ---------------------------------------------- */
+
+.hero {
+    padding: var(--space-lg) 0 var(--space-md);
+    margin-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hero-title {
+    margin: 0 0 0.25rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+    letter-spacing: -0.03em;
+}
+
+.hero-tagline {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.1rem, 3vw, 1.35rem);
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+.hero-summary {
+    margin: 0 0 var(--space-md);
+    color: var(--color-muted);
+    max-width: 60ch;
+}
+
+.hero-actions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.hero-actions a {
+    display: inline-block;
+    padding: 0.4em 1em;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
+
+.hero-actions a:hover,
+.hero-actions a:focus {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
 /* --- Article ------------------------------------------- */
 
 article h1 {
