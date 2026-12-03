@@ -471,6 +471,32 @@ article h1 {
     margin-bottom: var(--space-lg);
 }
 
+/* --- Article TL;DR ---------------------------------------------- */
+
+.article-tldr {
+    margin: 0 0 var(--space-md);
+    padding: var(--space-md);
+    border-inline-start: 3px solid var(--color-accent);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    background: var(--color-bg);
+}
+
+.article-tldr__label {
+    margin: 0 0 0.35rem;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.article-tldr__text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--color-text);
+}
+
 /* --- Comments section --------------------------------──────────────────── */
 
 .comments-section {

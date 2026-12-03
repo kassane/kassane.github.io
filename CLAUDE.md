@@ -126,7 +126,7 @@ Every layout must keep:
 
 Shared page shell (all layouts): `div.home_page > div.container > (header.site-header, main.main-content#main, footer.site-footer)`.
 
-Article layout adds: `article > h1#article-title`, `.article-meta` (author/date), `.article-tags`.
+Article layout adds: `article > h1#article-title`, `.article-meta` (author/date), `.article-tags`, and `.article-tldr` (frontmatter `description`) before `.article-content`.
 
 Homepage layout adds: `.hero` (`.hero-title`, `.hero-tagline`, `.hero-summary`, `.hero-actions`) before `$page.content()`; content renders as the Recent Posts list below it.
 

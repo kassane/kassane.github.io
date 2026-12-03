@@ -71,6 +71,10 @@
           <div class="article-tags" aria-label="Tags">
             <span class="tag" :loop="$page.tags" :attr-data-tag="$loop.it" :text="$loop.it"></span>
           </div>
+          <aside class="article-tldr">
+            <p class="article-tldr__label">TL;DR</p>
+            <p class="article-tldr__text" :text="$page.description"></p>
+          </aside>
           <div class="article-content">
             <div :html="$page.content()"></div>
           </div>
