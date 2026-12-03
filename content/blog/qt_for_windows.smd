@@ -1,14 +1,14 @@
 ---
 .title = "Qt for Windows (pt-BR)",
-.date = @date("2019-07-07T00:00:00"),
-.author = "Matheus Catarino",
+.date = .date("2019-07-07T00:00:00"),
+.authors = ["Matheus Catarino"],
 .draft = false,
 .layout = "article.shtml",
-.description = "Tips para desenvolvimento em Windows com Qt",
+.description = "Qt no Windows: instaladores oficiais e offline, VS2015/v141/v142, MinGW, Msys2 e deploy com windeployqt.",
 .tags = ["article", "qt", "windows", "pt-BR", "mingw"]
 ---
 
-## Dicas ([Grupo Qt Brasil](https://t.me/qtbrasil))
+# Dicas ([Grupo Qt Brasil](https://t.me/qtbrasil))
 
 **_Qual a diferença do Instalador Oficial entre o online/offline?_**
 

@@ -1,14 +1,14 @@
 ---
 .title = "Zig no MOS 6502 (pt-BR)",
-.date = @date("2026-04-24T00:00:00"),
-.author = "Matheus Catarino",
+.date = .date("2026-04-24T00:00:00"),
+.authors = ["Matheus Catarino"],
 .draft = false,
 .layout = "article.shtml",
 .description = "Um passeio técnico pelo Zig targeting 6502 via llvm-mos — o que existe, o que corrigi, o que ainda falta.",
 .tags = ["article", "zig", "mos6502", "llvm-mos", "retro-computing", "pt-BR"]
 ---
 
-## Por Que Ainda Importa?
+# Por Que Ainda Importa?
 
 Passo boa parte do tempo olhando para código em Zig, C e Rust,
 e gerar código para MOS 6502 não é exatamente onde a indústria coloca o orçamento de P&D
@@ -47,7 +47,7 @@ experimentação séria para quem já vive de Zig.
 
 ---
 
-## O Ecossistema em Uma Tabela
+# O Ecossistema em Uma Tabela
 
 Antes de entrar nos detalhes, vale ter um mapa mental de quem é quem nesse ecossistema.
 Muita gente mistura esses nomes e acaba se perdendo.
@@ -87,7 +87,7 @@ mesma coisa — trocam o LLVM vendorizado do rustc/zig pelo llvm-mos quando comp
 
 ---
 
-## Onde o Zig Entra (e Por Que Tem Dois Clangs Confundindo Você)
+# Onde o Zig Entra (e Por Que Tem Dois Clangs Confundindo Você)
 
 Zig não tem um backend nativo de 6502. Se isso vai mudar é uma questão em aberto —
 [ziglang/zig#6502](https://github.com/ziglang/zig/issues/6502) existe, o número não é
@@ -143,7 +143,7 @@ infraestrutura de build, não backend de compilação cruzada.
 
 ---
 
-## Smoke Test Mínimo
+# Smoke Test Mínimo
 
 Chega de teoria. Você quer saber se o fork zig-mos funciona na sua máquina? Esses três
 comandos respondem:
@@ -201,7 +201,7 @@ length, ambos 16 bits). Comparação de slice entre dois cursores exige duas com
 
 ---
 
-## A Lista Real de CPUs Suportadas
+# A Lista Real de CPUs Suportadas
 
 Antes de continuar, deixa eu desbancar uma ideia comum: "llvm-mos só compila pra 6502".
 Não é verdade. O backend cobre uma família inteira de derivados do 6502 e até primos
@@ -239,7 +239,7 @@ leva SNES, PC Engine e MEGA65 no mesmo pacote.
 
 ---
 
-## mos6502 vs mosw65c02: O Que Muda no Assembly Gerado
+# mos6502 vs mosw65c02: O Que Muda no Assembly Gerado
 
 Abstratamente, "NMOS 6502" vs "CMOS W65C02" soa como diferença acadêmica. Na prática,
 é diferença brutal no código gerado. Deixa eu mostrar com dois exemplos triviais em
@@ -286,7 +286,7 @@ instrução W65C02-only emitida.
 
 ---
 
-## Registradores Imaginários: Como o llvm-mos Contorna o 6502
+# Registradores Imaginários: Como o llvm-mos Contorna o 6502
 
 Eu mencionei lá em cima que o llvm-mos tem "imaginary registers" e que isso é o
 coração do backend. Deixa eu ser concreto sobre como isso funciona, porque é um
@@ -337,7 +337,7 @@ colidir com o `__r0` de outra em runtime. Mais um daqueles bugs silenciosos.
 
 ---
 
-## Um Exemplo Real: NES hello3
+# Um Exemplo Real: NES hello3
 
 O repositório `zig-mos-examples` tem adaptações dos tutoriais do **nesdoug** (Doug
 Fraker, autor do livro "Making Games for the NES") para Zig. O `hello3` é o "Hello World"
@@ -464,13 +464,13 @@ gdb, mas é surpreendentemente usável.
 
 ---
 
-## As Cinco Pegadinhas Que Vão Te Custar o Dia
+# As Cinco Pegadinhas Que Vão Te Custar o Dia
 
 Vamos ser honestos: qualquer toolchain cruzado tem pedras no caminho. Alguns são
 documentados, outros não. Deixo aqui os quatro que mais me custaram tempo real nos
 últimos meses, com solução concreta para cada um.
 
-### 1. `arm_neon.h` com `mfloat8` quebra o build do LLVM
+## 1. `arm_neon.h` com `mfloat8` quebra o build do LLVM
 
 O Zig 0.17 inclui cabeçalhos C do seu próprio toolchain que expõem intrínsicos ARM NEON —
 incluindo os novos `mfloat8_t` (tipo flutuante de 8 bits adicionado no ARMv8.9-A). Isso não
@@ -499,7 +499,7 @@ o LLVM usa em operações de hash internas. Os três valores juntos desativam to
 caminhos que tocariam em intrínsicos NEON. Nenhuma dessas flags está documentada no README
 do llvm-mos. Elas foram descobertas empiricamente.
 
-### 2. `prctl_mm_map` escapa do `-DLLVM_BUILD_TOOLS=OFF`
+## 2. `prctl_mm_map` escapa do `-DLLVM_BUILD_TOOLS=OFF`
 
 Segundo problema do bootstrap, também específico do LLVM. O LLVM traz dezenas de
 ferramentas CLI (`llc`, `opt`, `llvm-mc`, `llvm-objdump`, etc). A flag
@@ -522,7 +522,7 @@ A solução é desabilitar **especificamente** o exegesis com a flag granular:
 Essa flag não aparece no `cmake -LH` a menos que você já saiba o nome. Descobrir foi
 questão de grep no CMakeLists.txt do LLVM por "exegesis".
 
-### 3. O opcode W65C02 vaza no build do NES
+## 3. O opcode W65C02 vaza no build do NES
 
 Esse é a pegadinha mais **cruel** da lista porque ele compila limpo, linka limpo, produz
 `.nes` válido, e **falha em runtime** no hardware real ou em emuladores ciclo-perfeitos
@@ -554,7 +554,7 @@ const target = b.resolveTargetQuery(.{
 });
 ```
 
-### 4. LTO conflita entre módulos do SDK
+## 4. LTO conflita entre módulos do SDK
 
 O `neslib.c` original usa uma técnica comum em desenvolvimento 6502: atributos de
 section GCC (`__attribute__((section(".zeropage"))`)) para reservar slots específicos
@@ -575,7 +575,7 @@ attributes, e deixar LTO off para o módulo crt0. Isso significa que um mesmo pr
 tem dois modos de LTO ativos ao mesmo tempo, algo que Zig suporta mas que é pegadinha
 em C-land. Feio, mas é o que tem.
 
-### 5. Mismatch de bitcode entre LLVM 21 (zig-mos) e LLVM 23 (SDK)
+## 5. Mismatch de bitcode entre LLVM 21 (zig-mos) e LLVM 23 (SDK)
 
 Esse é o mais insidioso da lista e o que me custou literalmente uma tarde inteira
 pra diagnosticar. Lembra que lá em cima eu falei que tem dois clangs na máquina,
@@ -626,7 +626,7 @@ vai rodar o `sdk/build.zig` toda vez que atualizar o zig-mos. É o custo.
 
 ---
 
-## O Que Ainda Falta no Lado Zig
+# O Que Ainda Falta no Lado Zig
 
 Sendo honesto com você: o fork zig-mos **ainda é experimental**. Mas quero ser preciso
 sobre o que exatamente está faltando, porque vi circular online resumos imprecisos das
@@ -696,7 +696,7 @@ e que vão pedir PRs bem estruturados quando eu ou alguém tiver o fôlego.
 
 ---
 
-## mos-sim: Sanity Check de Ciclos
+# mos-sim: Sanity Check de Ciclos
 
 O próprio SDK traz `mos-sim`, um simulador 6502 simples e determinístico. Ele serve
 pra verificar que o código gerado pelo toolchain não está fazendo burrada grande em
@@ -745,7 +745,7 @@ pass: 6  fail: 0
 
 ---
 
-## Cobertura de Plataformas
+# Cobertura de Plataformas
 
 O `zig-mos-examples` tem **57 exemplos cobrindo 16 plataformas de hardware**:
 
@@ -791,7 +791,7 @@ loop de CI é longo. Se você vai contribuir, prepare-se pra isso.
 
 ---
 
-## Quando Faz Sentido Usar Cada Um?
+# Quando Faz Sentido Usar Cada Um?
 
 Chegamos à parte honesta. Três caminhos, e eu vou te dizer quando escolher qual,
 sem tentar vender um contra os outros. Primeiro, a matriz resumida:
@@ -845,7 +845,7 @@ SLA, volta pra cc65.
 
 ---
 
-## Fechamento
+# Fechamento
 
 Esse post é mais longo que a média porque 6502 é um assunto denso e porque as
 pedras no caminho precisam ser documentadas em algum lugar. A próxima pessoa que
@@ -871,7 +871,7 @@ exemplos) é a referência — cite o job com falha no report.
 
 ---
 
-## Links
+# Links
 
 - [zig-mos-bootstrap](https://github.com/kassane/zig-mos-bootstrap) — o fork e scripts de bootstrap
 - [zig-mos-examples](https://github.com/kassane/zig-mos-examples) — 57 exemplos em 16 plataformas; sdk/build.zig cobre todos os targets do SDK

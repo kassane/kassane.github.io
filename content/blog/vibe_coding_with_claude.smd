@@ -1,14 +1,14 @@
 ---
 .title = "Vibe Coding with Claude (en-US)",
-.date = @date("2026-02-21T00:00:00"),
-.author = "Matheus Catarino",
+.date = .date("2026-02-21T00:00:00"),
+.authors = ["Matheus Catarino"],
 .draft = false,
 .layout = "article.shtml",
-.description = "My experiences coding in a vibe style using Claude Code as a pair-programmer for systems-level work",
+.description = "From field notes: using Claude Code as a pair programmer on a Zig-based blog — workflow, boilerplate automation, and where human review mattered.",
 .tags = ["article", "claude", "ai", "vibe-coding", "zig", "ci-cd", "en-US"]
 ---
 
-## What is Vibe Coding?
+# What is Vibe Coding?
 
 The term *vibe coding* was coined by Andrej Karpathy and describes a way of programming
 where you lean into an AI assistant — describing intent, reviewing output, and
@@ -25,7 +25,7 @@ pair-programmer on my personal blog and tooling, and my opinion shifted.
 
 ---
 
-## The Test Drive: My Zine-based Blog
+# The Test Drive: My Zine-based Blog
 
 My blog runs on [Zine](https://zine-ssg.io/), a static site generator written in
 Zig. It's a niche tool even inside the Zig ecosystem, and its API has been moving fast.
@@ -52,14 +52,14 @@ That kind of honest uncertainty is more useful than a confident wrong answer.
 
 ---
 
-## The Workflow That Emerged
+# The Workflow That Emerged
 
 The session quickly became conversational.
 I'd describe a goal, Claude would explore the codebase, fetch relevant docs, and
 propose a change; I'd review and either approve or course-correct.
 A few things I noticed:
 
-### It explores faster than I do
+## It explores faster than I do
 
 Grepping through an unfamiliar dependency's source to find a struct definition is
 tedious. Claude parallelises those searches and synthesises the results.
@@ -67,7 +67,7 @@ Tracking down where Zine's new `Config` union was defined — and understanding 
 `zine.ziggy` is parsed at runtime by the Zine binary, not at build time — took Claude
 a handful of web fetches. It would have taken me a coffee-fuelled half-hour.
 
-### It's good at boilerplate automation
+## It's good at boilerplate automation
 
 After the migration work, I asked for a GitHub Actions workflow that:
 - Detects the latest Zine release via the GitHub API
@@ -84,7 +84,7 @@ The subtleties — like using a heredoc-safe approach in GitHub Actions YAML,
 avoiding Perl-regex grep on non-GNU systems, and setting `GITHUB_OUTPUT` correctly —
 were all handled without prompting.
 
-### It requires you to stay engaged
+## It requires you to stay engaged
 
 Vibe coding is not fire-and-forget. I reviewed every diff.
 There were moments where Claude suggested a Zig version bump that could have broken
@@ -98,7 +98,7 @@ and corrections.
 
 ---
 
-## What Surprised Me
+# What Surprised Me
 
 **The depth of tool use.** Claude Code isn't just text generation — it reads files,
 runs `grep`, fetches URLs, executes shell commands, and chains those results together.
@@ -115,7 +115,7 @@ For technical writing in a second language this is genuinely useful.
 
 ---
 
-## What Still Needs a Human
+# What Still Needs a Human
 
 **Semantics in low-level code.** Zig's memory model, comptime, and type system
 require precise reasoning. I wouldn't trust a fully autonomous vibe-coding session
@@ -132,7 +132,7 @@ Keep your `CLAUDE.md` up to date — it becomes the project memory.
 
 ---
 
-## Practical Tips
+# Practical Tips
 
 - **Write a `CLAUDE.md`** at the repo root. Document conventions, preferred tools,
   things to avoid. Claude reads it at the start of every session.
@@ -147,7 +147,7 @@ Keep your `CLAUDE.md` up to date — it becomes the project memory.
 
 ---
 
-## Closing Thoughts
+# Closing Thoughts
 
 Vibe coding with Claude has been a net positive for my personal projects.
 It's not magic — it's closer to having a very well-read pair-programmer who is

@@ -98,7 +98,7 @@ def build_feed(posts: list[dict]) -> str:
 
 def main() -> int:
     content_dir = Path("content/blog")
-    out_path = Path("zig-out/feed.xml")
+    out_path = Path("public/feed.xml")
 
     if not content_dir.is_dir():
         print(f"ERROR: {content_dir} does not exist", file=sys.stderr)

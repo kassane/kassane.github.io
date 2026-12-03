@@ -260,7 +260,7 @@ code {
 }
 
 /* Inline code — not inside a pre block */
-:not(pre)>code {
+:not(pre) > code {
     background-color: var(--color-inline-code-bg);
     color: var(--srcery-white-bright);
     padding: 0.15em 0.4em;
@@ -269,7 +269,7 @@ code {
     white-space: nowrap;
 }
 
-/* --- Homepage layout -------------------------------------- */
+/* --- Layout ---------------------------------------------- */
 
 .home_page {
     min-height: 100vh;
@@ -280,7 +280,7 @@ code {
     margin: 0 auto;
 }
 
-.header {
+.site-header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -291,10 +291,20 @@ code {
     margin-bottom: var(--space-xl);
 }
 
-.header h1 {
+.site-title {
     margin: 0;
     font-size: clamp(1.2rem, 3.5vw, 1.6rem);
     letter-spacing: -0.02em;
+}
+
+.site-title a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.site-title a:hover,
+.site-title a:focus {
+    color: var(--color-accent);
 }
 
 .main-nav ul {
@@ -303,6 +313,7 @@ code {
     margin: 0;
     display: flex;
     gap: var(--space-md);
+    flex-wrap: wrap;
 }
 
 .nav-link {
@@ -320,6 +331,13 @@ code {
 .nav-link:focus {
     color: var(--color-accent);
     border-bottom-color: var(--color-accent);
+}
+
+.nav-rss {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--srcery-orange) !important;
 }
 
 .main-content {
@@ -341,499 +359,27 @@ code {
     border-bottom: none;
 }
 
-/* --- Article / About — sidebar grid layout ---------------- */
+/* --- Article ------------------------------------------- */
 
-.static_grid {
-    display: grid;
-    grid-template-columns: var(--nav-width) 1fr;
-    gap: var(--space-md) var(--space-xl);
-    max-width: var(--content-max-width);
-    margin: 0 auto;
-}
-
-/* Sidebar nav — spans both rows */
-.static_double_column1 {
-    grid-column: 1;
-    grid-row: 1 / 3;
-}
-
-/* Page title / article header */
-.static_double_column2 {
-    grid-column: 2;
-    grid-row: 1;
-    border-bottom: 2px solid var(--color-accent);
-    padding-bottom: var(--space-md);
-    align-self: end;
-}
-
-/* Main content */
-.static_double_column3 {
-    grid-column: 2;
-    grid-row: 2;
-}
-
-/* Sidebar nav styles */
-.static_double_column1 h3 {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    position: sticky;
-    top: var(--page-padding);
-}
-
-.static_double_column1 a {
-    display: block;
-    text-decoration: none;
-    color: var(--color-text);
-    font-weight: 600;
-    font-size: var(--font-size-sm);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: var(--space-xs) 0;
-    border-bottom: 1px solid transparent;
-}
-
-.static_double_column1 a:hover,
-.static_double_column1 a:focus {
-    color: var(--color-accent);
-}
-
-.reset_a a {
-    color: inherit;
-    text-decoration: none;
-}
-
-.reset_a a:hover {
-    color: var(--color-accent);
-}
-
-/* Article title */
-.static_double_column2 h2 {
-    margin: 0 0 var(--space-sm);
-    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+article h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
     letter-spacing: -0.02em;
 }
 
-/* Article metadata — author / date */
 .article-meta {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-md);
     font-size: var(--font-size-sm);
     color: var(--color-muted);
+    margin-bottom: var(--space-sm);
 }
 
-/* Article body */
-.content-border {
-    padding-top: var(--space-lg);
-}
-
-/* --- About page — avatar ---------------------------------- */
-
-.avatar {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--color-accent);
-    margin-bottom: var(--space-lg);
-}
-
-/* --- Legacy helpers (kept for compatibility) -------------- */
-
-.upper-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.navbar {
-    display: flex;
-    flex-direction: row;
-}
-
-.navlink {
-    margin: var(--space-xs);
-}
-
-.logo {
-    max-height: 30px;
-}
-
-/* --- Responsive breakpoints ------------------------------- */
-
-/* Collapse sidebar to top bar on medium screens */
-@media (max-width: 640px) {
-    .static_grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto 1fr;
-        gap: var(--space-md);
-    }
-
-    .static_double_column1 {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .static_double_column1 h3 {
-        flex-direction: row;
-        gap: var(--space-lg);
-        position: static;
-    }
-
-    .static_double_column2 {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .static_double_column3 {
-        grid-column: 1;
-        grid-row: 3;
-    }
-}
-
-/* Small phones */
-@media (max-width: 420px) {
-    :root {
-        --page-padding: 0.75rem;
-        --nav-width: 100%;
-    }
-
-    .header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    pre {
-        font-size: 0.78rem;
-        padding: 0.75rem;
-        border-radius: 0;
-        margin-left: calc(-1 * var(--page-padding));
-        margin-right: calc(-1 * var(--page-padding));
-    }
-
-    table {
-        font-size: 0.78rem;
-    }
-
-    :not(pre)>code {
-        white-space: pre-wrap;
-        word-break: break-all;
-    }
-}
-
-/* ============================================================
-   Syntax highlighting — Srcery palette
-   Token classes emitted by Zine's code renderer
-   ============================================================ */
-
-code .attribute {
-    color: var(--srcery-white-bright)
-}
-
-code .boolean {
-    color: var(--srcery-magenta-bright)
-}
-
-code .character {
-    color: var(--srcery-magenta-bright)
-}
-
-code .character-special {
-    color: var(--srcery-blue)
-}
-
-code .comment {
-    color: var(--srcery-black-bright)
-}
-
-code .conditional {
-    color: var(--srcery-red)
-}
-
-code .constant {
-    color: var(--srcery-magenta-bright)
-}
-
-code .constant-builtin {
-    color: var(--srcery-orange)
-}
-
-code .constant-macro {
-    color: var(--srcery-cyan)
-}
-
-code .constructor {
-    color: var(--srcery-blue)
-}
-
-code .debug {
-    color: var(--srcery-black-bright)
-}
-
-code .define {
-    color: var(--srcery-cyan)
-}
-
-code .error {
-    color: var(--srcery-white)
-}
-
-code .exception {
-    color: var(--srcery-red)
-}
-
-code .field {
-    color: var(--srcery-cyan)
-}
-
-code .float {
-    color: var(--srcery-magenta-bright)
-}
-
-code .function {
-    color: var(--srcery-yellow)
-}
-
-code .function-builtin {
-    color: var(--srcery-orange)
-}
-
-code .function-call {
-    color: var(--srcery-yellow)
-}
-
-code .function-macro {
-    color: var(--srcery-orange)
-}
-
-code .include {
-    color: var(--srcery-cyan)
-}
-
-code .keyword {
-    color: var(--srcery-red)
-}
-
-code .keyword-function {
-    color: var(--srcery-red)
-}
-
-code .keyword-return {
-    color: var(--srcery-red)
-}
-
-code .keyword-operator {
-    color: var(--srcery-red)
-}
-
-code .label {
-    color: var(--srcery-red)
-}
-
-code .literal {
-    color: var(--srcery-red)
-}
-
-code .macro {
-    color: var(--srcery-orange)
-}
-
-code .method {
-    color: var(--srcery-yellow)
-}
-
-code .namespace {
-    color: var(--srcery-cyan)
-}
-
-code .number {
-    color: var(--srcery-magenta-bright)
-}
-
-code .operator {
-    color: var(--srcery-white-bright)
-}
-
-code .parameter {
-    color: var(--srcery-cyan)
-}
-
-code .preproc {
-    color: var(--srcery-cyan)
-}
-
-code .property {
-    color: var(--srcery-cyan)
-}
-
-code .punctuation {
-    color: var(--srcery-black-bright)
-}
-
-code .punctuation-bracket {
-    color: var(--srcery-black-bright)
-}
-
-code .punctuation-delimiter {
-    color: var(--srcery-black-bright)
-}
-
-code .punctuation-special {
-    color: var(--srcery-black-bright)
-}
-
-code .repeat {
-    color: var(--srcery-red)
-}
-
-code .storageclass {
-    color: var(--srcery-orange)
-}
-
-code .string {
-    color: var(--srcery-green-bright)
-}
-
-code .string-escape {
-    color: var(--srcery-blue)
-}
-
-code .string-special {
-    color: var(--srcery-blue)
-}
-
-code .structure {
-    color: var(--srcery-cyan)
-}
-
-code .tag {
-    color: var(--srcery-cyan)
-}
-
-code .text-literal {
-    color: var(--srcery-black-bright)
-}
-
-code .text-reference {
-    color: var(--srcery-cyan)
-}
-
-code .text-title {
-    color: var(--srcery-green)
-}
-
-code .text-todo {
-    color: var(--srcery-white)
-}
-
-/* bold */
-code .text-underline {
-    color: var(--srcery-blue)
-}
-
-/* bold */
-code .text-uri {
-    color: var(--srcery-blue)
-}
-
-/* underline */
-code .type {
-    color: var(--srcery-blue-bright)
-}
-
-code .type-builtin {
-    color: var(--srcery-blue-bright)
-}
-
-code .type-definition {
-    color: var(--srcery-magenta)
-}
-
-code .type-qualifier {
-    color: var(--srcery-blue-bright)
-}
-
-code .variable {
-    color: var(--srcery-cyan)
-}
-
-code .variable-builtin {
-    color: var(--srcery-magenta-bright)
-}
-
-/* ── Focus visibility (WCAG 2.1 §1.4.11) ──────────────────────────── */
-:focus-visible {
-    outline: 3px solid var(--color-link);
-    outline-offset: 2px;
-    border-radius: 2px;
-}
-
-/* Visited link colour */
-a:visited {
-    color: var(--srcery-magenta);
-}
-
-/* ── RSS nav link ───────────────────────────────────────────────────── */
-.nav-rss {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: var(--srcery-orange) !important;
-}
-
-/* ── Side navigation (article / about columns) ─────────────────────── */
-.side-nav {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.side-nav a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    text-decoration: none;
-    color: var(--color-text);
-    font-weight: 600;
-    padding: 0.2rem 0.3rem;
-    border-radius: var(--border-radius);
-    transition: background 0.15s;
-}
-
-.side-nav a:hover {
-    background: var(--srcery-xgray3);
-    color: var(--srcery-white-bright);
-}
-
-/* ── Comments section ───────────────────────────────────────────────── */
-.comments-section {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.comments-section h2 {
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
-}
-
-.comments-section noscript p {
-    color: var(--color-muted);
-    font-style: italic;
-}
-
-/* ── Article tags ───────────────────────────────────────────────────── */
 .article-tags {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs);
-    margin-top: var(--space-sm);
+    margin: var(--space-sm) 0 var(--space-md);
 }
 
 .tag {
@@ -859,7 +405,37 @@ a:visited {
     color: var(--srcery-white-bright);
 }
 
-/* ── Site footer ────────────────────────────────────────────────────── */
+/* --- About page — avatar ---------------------------------- */
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-accent);
+    margin-bottom: var(--space-lg);
+}
+
+/* --- Comments section --------------------------------──────────────────── */
+
+.comments-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.comments-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.comments-section noscript p {
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+/* --- Site footer --------------------------------───────────────────────── */
+
 .site-footer {
     margin-top: var(--space-xl);
     padding-top: var(--space-lg);
@@ -876,4 +452,119 @@ a:visited {
 .footer-tech {
     margin-top: var(--space-xs);
     font-size: 0.8rem;
+}
+
+/* ============================================================
+   Syntax highlighting — Srcery palette
+   Token classes emitted by Zine's code renderer
+   ============================================================ */
+
+code .attribute { color: var(--srcery-white-bright); }
+code .boolean { color: var(--srcery-magenta-bright); }
+code .character { color: var(--srcery-magenta-bright); }
+code .character-special { color: var(--srcery-blue); }
+code .comment { color: var(--srcery-black-bright); }
+code .conditional { color: var(--srcery-red); }
+code .constant { color: var(--srcery-magenta-bright); }
+code .constant-builtin { color: var(--srcery-orange); }
+code .constant-macro { color: var(--srcery-cyan); }
+code .constructor { color: var(--srcery-blue); }
+code .debug { color: var(--srcery-black-bright); }
+code .define { color: var(--srcery-cyan); }
+code .error { color: var(--srcery-white); }
+code .exception { color: var(--srcery-red); }
+code .field { color: var(--srcery-cyan); }
+code .float { color: var(--srcery-magenta-bright); }
+code .function { color: var(--srcery-yellow); }
+code .function-builtin { color: var(--srcery-orange); }
+code .function-call { color: var(--srcery-yellow); }
+code .function-macro { color: var(--srcery-orange); }
+code .include { color: var(--srcery-cyan); }
+code .keyword { color: var(--srcery-red); }
+code .keyword-function { color: var(--srcery-red); }
+code .keyword-return { color: var(--srcery-red); }
+code .keyword-operator { color: var(--srcery-red); }
+code .label { color: var(--srcery-red); }
+code .literal { color: var(--srcery-red); }
+code .macro { color: var(--srcery-orange); }
+code .method { color: var(--srcery-yellow); }
+code .namespace { color: var(--srcery-cyan); }
+code .number { color: var(--srcery-magenta-bright); }
+code .operator { color: var(--srcery-white-bright); }
+code .parameter { color: var(--srcery-cyan); }
+code .preproc { color: var(--srcery-cyan); }
+code .property { color: var(--srcery-cyan); }
+code .punctuation { color: var(--srcery-black-bright); }
+code .punctuation-bracket { color: var(--srcery-black-bright); }
+code .punctuation-delimiter { color: var(--srcery-black-bright); }
+code .punctuation-special { color: var(--srcery-black-bright); }
+code .repeat { color: var(--srcery-red); }
+code .storageclass { color: var(--srcery-orange); }
+code .string { color: var(--srcery-green-bright); }
+code .string-escape { color: var(--srcery-blue); }
+code .string-special { color: var(--srcery-blue); }
+code .structure { color: var(--srcery-cyan); }
+code .tag { color: var(--srcery-cyan); }
+code .text-literal { color: var(--srcery-black-bright); }
+code .text-reference { color: var(--srcery-cyan); }
+code .text-title { color: var(--srcery-green); }
+code .text-todo { color: var(--srcery-white); }
+code .text-underline { color: var(--srcery-blue); }
+code .text-uri { color: var(--srcery-blue); }
+code .type { color: var(--srcery-blue-bright); }
+code .type-builtin { color: var(--srcery-blue-bright); }
+code .type-definition { color: var(--srcery-magenta); }
+code .type-qualifier { color: var(--srcery-blue-bright); }
+code .variable { color: var(--srcery-cyan); }
+code .variable-builtin { color: var(--srcery-magenta-bright); }
+
+/* ── Focus visibility (WCAG 2.1 §1.4.11) ──────────────────────────── */
+:focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Visited link colour */
+a:visited {
+    color: var(--srcery-magenta);
+}
+
+/* ── RSS nav link ───────────────────────────────────────────────────── */
+.nav-rss {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--srcery-orange) !important;
+}
+
+/* ============================================================
+   Responsive breakpoints -------------------------------
+   ============================================================ */
+
+/* Collapse to single column on medium screens handled by layout;
+   sidebar pattern removed in redesign. */
+
+/* Small phones */
+@media (max-width: 420px) {
+    :root {
+        --page-padding: 0.75rem;
+    }
+
+    pre {
+        font-size: 0.78rem;
+        padding: 0.75rem;
+        border-radius: 0;
+        margin-left: calc(-1 * var(--page-padding));
+        margin-right: calc(-1 * var(--page-padding));
+    }
+
+    table {
+        font-size: 0.78rem;
+    }
+
+    :not(pre) > code {
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
 }

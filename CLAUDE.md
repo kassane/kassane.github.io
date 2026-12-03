@@ -46,14 +46,16 @@ zine.ziggy        # Zine site config (v0.11+)
 .author = "Matheus Catarino",
 .draft = false,
 .layout = "article.shtml",
-.description = "Under 160 chars for meta/RSS.",
+.description = "Concrete TL;DR of the finished article.",
 .tags = ["article", "zig", "en-US"]
 ---
 ```
 
 - Language convention: include `"en-US"` or `"pt-BR"` in `.tags`
 - `.draft = true` hides the page from the build output
-- Do **not** use `.custom = .{ ... }` — Zine's Ziggy parser rejects struct literals in frontmatter
+- `description` must be a concrete TL;DR reviewed against the final article before publishing
+
+Do **not** use `.custom = .{ ... }` — Zine's Ziggy parser rejects struct literals in frontmatter.
 
 ---
 
@@ -73,6 +75,8 @@ zine.ziggy        # Zine site config (v0.11+)
 |---|---|
 | `$site.title` | Site title |
 | `$site.asset('f').link()` | URL to asset in `assets/` |
+| `$site.page('foo/bar').link()` | Link to another content page |
+| `$site.pages()` | All pages, for listing |
 | `$page.title` | Frontmatter `.title` |
 | `$page.author` | Frontmatter `.author` |
 | `$page.description` | Frontmatter `.description` |
@@ -80,6 +84,7 @@ zine.ziggy        # Zine site config (v0.11+)
 | `$page.link()` | Canonical URL |
 | `$page.content()` | Rendered page body HTML |
 | `$page.tags` | Array of tag strings (use with `:loop`) |
+| `$page.locale?(...)` / `$page.locales()` | Localized variants (i18n) |
 
 ---
 
@@ -87,8 +92,8 @@ zine.ziggy        # Zine site config (v0.11+)
 
 - **Always use CSS variables** — `var(--color-*)` semantic aliases or `var(--srcery-*)` raw palette; never hardcode colors.
 - Semantic aliases: `--color-bg`, `--color-text`, `--color-link`, `--color-accent`, `--color-muted`, `--color-border`, `--color-code-bg`, `--color-code-text`.
-- Layout tokens: `--content-max-width: 860px`, `--nav-width: 160px`, `--page-padding: clamp(1rem, 4vw, 2.5rem)`.
-- Responsive breakpoints at `640px` (collapse sidebar) and `420px` (small phones).
+- Layout tokens: `--content-max-width: 860px`, `--page-padding: clamp(1rem, 4vw, 2.5rem)`.
+- Responsive breakpoints at `640px` and `420px`.
 
 ### Tag badges (`.tag` in `article.shtml`)
 
@@ -100,7 +105,7 @@ Tags rendered via `:loop="$page.tags"` with `:attr-data-tag="$loop.it"`. Languag
 
 ## Adding a blog post
 
-1. Create `content/blog/slug.smd` with complete frontmatter (all fields required).
+1. Create `content/blog/<slug>.smd` with complete frontmatter (all fields required).
 2. Add link in `content/index.smd` under Recent Posts.
 3. Build: `zig build` then optionally `python3 tools/gen_rss.py`.
 
@@ -121,6 +126,10 @@ Every layout must keep:
 - `<link rel="alternate" ...>` for RSS in `<head>`
 - OpenGraph + Twitter Card meta tags in `<head>`
 
+Shared page shell (all layouts): `div.home_page > div.container > (header.site-header, main.main-content#main, footer.site-footer)`.
+
+Article layout adds: `article > h1#article-title`, `.article-meta` (author/date), `.article-tags`.
+
 ---
 
 ## Existing posts
@@ -131,6 +140,8 @@ Every layout must keep:
 | `blog/zig_pkg.smd` | en-US | 2023-05-02 | Zig package manager |
 | `blog/vibe_coding_with_claude.smd` | en-US | 2026-02-21 | AI-assisted dev |
 | `blog/local_llm_ollama.smd` | pt-BR | 2026-03-04 | Local LLMs / Ollama |
+| `blog/zig_mos_6502.smd` | en-US | 2026-04-24 | Zig on the MOS 6502 |
+| `blog/zig_mos_6502_pt.smd` | pt-BR | 2026-04-24 | Zig no MOS 6502 |
 
 ---
 

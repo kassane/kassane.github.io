@@ -1,14 +1,14 @@
 ---
 .title = "Home",
-.date = @date("2025-01-19T00:00:00"),
-.author = "Matheus Catarino",
+.date = .date("2025-01-19T00:00:00"),
+.authors = ["Matheus Catarino"],
 .draft = false,
 .layout = "index.shtml",
 .description = "Homepage",
 .tags = ["home", "index", "blog", "posts"]
 ---
 
-## Recent Posts
+# Recent Posts
 * 2026-04-24 - [Zig on the MOS 6502 (en-US)](/blog/zig_mos_6502)
 * 2026-04-24 - [Zig no MOS 6502 (pt-BR)](/blog/zig_mos_6502_pt)
 * 2026-03-04 - [LLMs Locais com Ollama: Vale a Pena?](/blog/local_llm_ollama)

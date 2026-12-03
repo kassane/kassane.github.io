@@ -1,14 +1,14 @@
 ---
 .title = "Zig-pkg (en-US)",
-.date = @date("2023-05-03T11:40:34"),
-.author = "Matheus Catarino",
+.date = .date("2023-05-03T11:40:34"),
+.authors = ["Matheus Catarino"],
 .draft = false,
 .layout = "article.shtml",
-.description = "Zig Package Manager v0.15.x",
+.description = "A practical guide to the Zig package manager and build system: ZON, dependencies, and module wiring.",
 .tags = ["article", "zig", "zig-pkg", "package", "package-manager", "en-US"]
 ---
 
-## Zig 🦎 - Package Manager v0.15.x 🇺🇸
+# Zig 🦎 - Package Manager v0.15.x 🇺🇸
 
 Anyone who has been following the development progress of zig already knows that the package manager
 introduced in v0.11.x has since matured and stabilized, along with many other build system refinements.
@@ -26,7 +26,7 @@ For anyone not aware of that progress, please see the changelog below and this p
 - [build-system terminology - by Andrew Kelley]
 - [ZON (Zig Object Notation) - by Andrew Kelley]
 
-### How to use `zig-pkg`
+## How to use `zig-pkg`
 
 * Download [Zig v0.15.x or higher](https://ziglang.org/download)
 * Make on your project `build.zig` & `build.zig.zon` file
@@ -72,11 +72,11 @@ e.g:
 // tip: run `zig fetch --save git+https://github.com/username/mylib.git#[tag]` to fill url+hash automatically
 ```
 
-### Explained:
+## Explained:
 
 However, to get the setting up above to work for all other userdev projects it is necessary to guarantee that the certain commands have been enabled on the library
 
-#### C/C++ Headers
+### C/C++ Headers
 
 ```zig
  exe.installLibraryHeaders(mylib); // <== C/C++ projects
@@ -110,7 +110,7 @@ C libraries with `zig-pkg`
 - [libmingw32_extended](https://github.com/kassane/libmingw32_extended) - need `winpthreads` to build.
 
 
-#### Modules
+### Modules
 
 **Note:** No need `build.zig.zon` file to local modules!
 

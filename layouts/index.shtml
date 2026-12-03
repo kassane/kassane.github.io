@@ -17,12 +17,12 @@
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/6756180?v=4">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:site" content="@theucatarino">
-  <meta name="twitter:creator" content="@theucatarino">
-  <meta name="twitter:title" content="Kassane Website">
-  <meta name="twitter:description" content="Systems programming blog by Matheus Catarino — Zig, C/C++, Rust, embedded.">
-  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/6756180?v=4">
+  <meta property="twitter:card" content="summary">
+  <meta property="twitter:site" content="@theucatarino">
+  <meta property="twitter:creator" content="@theucatarino">
+  <meta property="twitter:title" content="Kassane Website">
+  <meta property="twitter:description" content="Systems programming blog by Matheus Catarino (@kassane) — Zig, C/C++, Rust, embedded.">
+  <meta property="twitter:image" content="https://avatars.githubusercontent.com/u/6756180?v=4">
 
   <!-- RSS Feed -->
   <link rel="alternate" type="application/rss+xml" title="Kassane Website — RSS Feed" href="/feed.xml">
@@ -37,8 +37,8 @@
 
   <div class="home_page">
     <div class="container">
-      <header class="header" role="banner">
-        <h1>Kassane Website</h1>
+      <header class="site-header" role="banner">
+        <h1 class="site-title"><a href="/">Kassane Website</a></h1>
         <nav class="main-nav" aria-label="Primary navigation">
           <ul role="list">
             <li><a href="/" class="nav-link" aria-current="page">Home</a></li>

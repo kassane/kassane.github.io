@@ -1,42 +1,42 @@
 ---
 .title = "About",
-.date = @date("2025-01-19T00:00:00"),
-.author = "Matheus Catarino",
+.date = .date("2025-01-19T00:00:00"),
+.authors = ["Matheus Catarino"],
 .draft = false,
 .layout = "about.shtml",
 .description = "About me",
 .tags = ["about", "info"]
 ---
 
-### Hi there 👋
+# Hi there 👋
 
 I'm Matheus Catarino, a Software Developer passionate about systems programming and performance optimization.
 
-#### 🔭 Areas of Interest
+## 🔭 Areas of Interest
 - Systems Programming
 - Embedded Systems
 - Performance Optimization
 - Cross-platform Development
 
-#### 💻 Technical Skills
+## 💻 Technical Skills
 - Languages: Zig, C/C++, Rust, Python
 - Tools: Git, CMake, Meson, Docker
 - Operating Systems: Linux, Windows, macOS
 - Embedded: ARM, RISC-V
 
-#### 🌱 Current Focus
+## 🌱 Current Focus
 - Contributing to open-source projects
 - Developing high-performance applications
 - Learning about compiler design and optimization
 - Exploring modern systems programming languages
 
-#### 📫 Connect with Me
+## 📫 Connect with Me
 - GitHub: [kassane](https://github.com/kassane)
 - Email: matheus-catarino@hotmail.com
 - LinkedIn: [Matheus Catarino](https://www.linkedin.com/in/matcf/)
 - Twitter: [@theucatarino](https://twitter.com/theucatarino)
 
-#### ⭐ Most Popular Projects
+## ⭐ Most Popular Projects
 - [qml-zig](https://github.com/kassane/qml_zig) - Zig bindings for Qt Quick
 - [zig-esp-idf-sample](https://github.com/kassane/zig-esp-idf-sample) - Zig samples for ESP-IDF
 - [llvm-zig](https://github.com/kassane/llvm-zig) - Zig bindings for LLVM
@@ -46,7 +46,7 @@ I'm Matheus Catarino, a Software Developer passionate about systems programming 
 - [sokol-d](https://github.com/kassane/sokol-d) - D bindings from [sokol](https://github.com/floooh/sokol) headers
 
 
-#### 🎯 Goals
+## 🎯 Goals
 - Advancing systems programming knowledge
 - Contributing to performance-critical applications
 - Sharing knowledge with the developer community
