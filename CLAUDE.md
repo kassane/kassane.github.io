@@ -1,6 +1,6 @@
 # CLAUDE.md — kassane.github.io
 
-Personal portfolio/blog for Matheus Catarino (@kassane), a systems programmer. Built with **Zig 0.15 + Zine 0.11.2** (Zig-native SSG), deployed to GitHub Pages.
+Personal portfolio/blog for Matheus Catarino (@kassane), a systems programmer. Built with **Zine 0.14.1** (prebuilt binary), deployed to GitHub Pages.
 
 - Live: https://kassane.github.io  
 - Contacts: [GitHub](https://github.com/kassane) · matheus-catarino@hotmail.com · [LinkedIn](https://www.linkedin.com/in/matcf/) · [@theucatarino](https://twitter.com/theucatarino)
@@ -11,12 +11,12 @@ Personal portfolio/blog for Matheus Catarino (@kassane), a systems programmer. B
 
 | Layer | Tech |
 |---|---|
-| Build | Zig 0.15.0 via `build.zig` |
-| SSG | Zine 0.11.2 (`build.zig.zon` pin) |
+| Build | Prebuilt `zine` binary v0.14.1 (official action) |
+| SSG | Zine 0.14.1 (prebuilt) |
 | Content | `.smd` (SuperMD — Markdown + Ziggy frontmatter) |
 | Templates | `.shtml` (SuperHTML — HTML + `:text`/`:html`/`:loop`/`:attr-*` directives) |
 | CSS | Srcery palette, CSS custom properties, `assets/style.css` |
-| RSS | `tools/gen_rss.py` → `zig-out/feed.xml` |
+| RSS | `tools/gen_rss.py` → `public/feed.xml` |
 
 ---
 
@@ -30,9 +30,7 @@ content/          # .smd source pages
 layouts/          # .shtml templates
 assets/           # CSS, favicon (served as-is)
 tools/gen_rss.py  # generates RSS feed
-build.zig         # calls zine.website(b, .{})
-build.zig.zon     # pins Zine commit hash
-zine.ziggy        # Zine site config (v0.11+)
+zine.ziggy        # Zine site config (v0.14)
 ```
 
 ---
@@ -42,8 +40,8 @@ zine.ziggy        # Zine site config (v0.11+)
 ```
 ---
 .title = "Post Title",
-.date = @date("2026-01-01T00:00:00"),
-.author = "Matheus Catarino",
+.date = .date("2026-01-01T00:00:00"),
+.authors = ["Matheus Catarino"],
 .draft = false,
 .layout = "article.shtml",
 .description = "Concrete TL;DR of the finished article.",
@@ -78,7 +76,7 @@ Do **not** use `.custom = .{ ... }` — Zine's Ziggy parser rejects struct liter
 | `$site.page('foo/bar').link()` | Link to another content page |
 | `$site.pages()` | All pages, for listing |
 | `$page.title` | Frontmatter `.title` |
-| `$page.author` | Frontmatter `.author` |
+| `$page.authors.at(0)` | First author from Frontmatter `.authors` |
 | `$page.description` | Frontmatter `.description` |
 | `$page.date.format('January 02, 2006')` | Formatted date |
 | `$page.link()` | Canonical URL |
@@ -107,7 +105,7 @@ Tags rendered via `:loop="$page.tags"` with `:attr-data-tag="$loop.it"`. Languag
 
 1. Create `content/blog/<slug>.smd` with complete frontmatter (all fields required).
 2. Add link in `content/index.smd` under Recent Posts.
-3. Build: `zig build` then optionally `python3 tools/gen_rss.py`.
+3. Build: `zine release` (or `zine` for the dev server), then optionally `python3 tools/gen_rss.py`.
 
 ---
 
@@ -128,7 +126,9 @@ Every layout must keep:
 
 Shared page shell (all layouts): `div.home_page > div.container > (header.site-header, main.main-content#main, footer.site-footer)`.
 
-Article layout adds: `article > h1#article-title`, `.article-meta` (author/date), `.article-tags`.
+Article layout adds: `article > h1#article-title`, `.article-meta` (author/date), `.article-tags`, and `.article-tldr` (frontmatter `description`) before `.article-content`.
+
+Homepage layout adds: `.hero` (`.hero-title`, `.hero-tagline`, `.hero-summary`, `.hero-actions`) before `$page.content()`; content renders as the Recent Posts list below it.
 
 ---
 
@@ -155,7 +155,7 @@ Article layout adds: `article > h1#article-title`, `.article-meta` (author/date)
 
 **Do not:**
 - Push to `main` directly — use PRs
-- Modify `.hash` in `build.zig.zon` manually — use `zig fetch --save`
+- Pin the Zine version via `.zine_version` in `zine.ziggy`
 - Add Node.js/npm, Jekyll config, or JS frameworks
 - Hardcode colors or asset paths
 - Use `.custom = .{ ... }` struct syntax in frontmatter (Zine rejects it)
